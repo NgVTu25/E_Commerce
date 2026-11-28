@@ -35,6 +35,7 @@ ON CONFLICT (name) DO NOTHING;
 
 -- Insert default admin user (password: admin123)
 -- Password is BCrypt encoded with strength 10
+-- Note: Use UPDATE below if user already exists with wrong password
 INSERT INTO users (username, password, email, full_name, enabled) VALUES 
     ('admin', '$2a$10$OFqT7Dq7AzwM0qmNFb4wo.mYC7olB7kT5ijWWxHeMneDf4omECzUm', 'admin@example.com', 'System Administrator', TRUE)
 ON CONFLICT (username) DO NOTHING;
