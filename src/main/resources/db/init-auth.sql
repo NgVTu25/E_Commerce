@@ -37,8 +37,8 @@ ON CONFLICT (name) DO NOTHING;
 -- Password is BCrypt encoded with strength 10
 -- Note: Use UPDATE below if user already exists with wrong password
 INSERT INTO users (username, password, email, full_name, enabled) VALUES 
-    ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMye1J8JYJmZa6QwvKYXJQNqXbLhJz0L3/C', 'admin@example.com', 'System Administrator', TRUE)
-ON CONFLICT (username) DO UPDATE SET password = '$2a$10$N9qo8uLOickgx2ZMRZoMye1J8JYJmZa6QwvKYXJQNqXbLhJz0L3/C';
+    ('admin', '$2a$10$OFqT7Dq7AzwM0qmNFb4wo.mYC7olB7kT5ijWWxHeMneDf4omECzUm', 'admin@example.com', 'System Administrator', TRUE)
+ON CONFLICT (username) DO NOTHING;
 
 -- Assign ROLE_ADMIN to admin user
 INSERT INTO user_roles (user_id, role_id)
